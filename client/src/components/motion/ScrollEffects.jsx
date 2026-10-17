@@ -17,20 +17,29 @@ import {
 ============================================================ */
 
 /* ------------------------------------------------------------
+   useMediaQuery — live result of a CSS media query.
+------------------------------------------------------------ */
+export function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+
+  useEffect(() => {
+    const list = window.matchMedia(query);
+    const update = () => setMatches(list.matches);
+    update();
+    list.addEventListener("change", update);
+    return () => list.removeEventListener("change", update);
+  }, [query]);
+
+  return matches;
+}
+
+/* ------------------------------------------------------------
    useDesktopMotion — true on large screens unless the visitor
    prefers reduced motion. Scroll-linked effects use it.
 ------------------------------------------------------------ */
 export function useDesktopMotion(query = "(min-width: 1024px)") {
   const reduce = useReducedMotion();
-  const [wide, setWide] = useState(() => window.matchMedia(query).matches);
-
-  useEffect(() => {
-    const list = window.matchMedia(query);
-    const update = () => setWide(list.matches);
-    list.addEventListener("change", update);
-    return () => list.removeEventListener("change", update);
-  }, [query]);
-
+  const wide = useMediaQuery(query);
   return wide && !reduce;
 }
 
@@ -66,8 +75,8 @@ export function Counter({ value, duration = 1.6 }) {
    Cards start stacked and tilted in the middle of the row and
    fan out into their own columns as the row scrolls in.
 ------------------------------------------------------------ */
-export function useFanProgress(ref) {
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.35"] });
+export function useFanProgress(ref, offset = ["start 0.95", "start 0.35"]) {
+  const { scrollYProgress } = useScroll({ target: ref, offset });
   return useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
 }
 

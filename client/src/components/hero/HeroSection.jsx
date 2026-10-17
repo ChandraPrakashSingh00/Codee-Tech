@@ -47,23 +47,6 @@ function DotGrid({ columns, rows, className }) {
 function Waves() {
   return (
     <>
-      {/* top-left */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 420 260"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute left-0 top-0 w-[30vw] max-w-[320px] sm:w-[20vw]"
-      >
-        <defs>
-          <linearGradient id="hero-wave-a" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#1f6bff" />
-            <stop offset="100%" stopColor="#9cc4ff" />
-          </linearGradient>
-        </defs>
-        <path d="M0 0 H420 C380 40 330 70 270 92 C200 118 150 126 100 160 C60 188 30 222 0 250 Z" fill="#dbe8ff" opacity="0.7" />
-        <path d="M0 0 H330 C300 34 262 58 214 76 C150 100 100 110 62 138 C34 158 16 182 0 200 Z" fill="url(#hero-wave-a)" />
-      </svg>
-
       {/* bottom-left */}
       <svg
         aria-hidden="true"
@@ -81,6 +64,14 @@ function Waves() {
         preserveAspectRatio="none"
         className="pointer-events-none absolute bottom-0 right-0 w-[44vw] max-w-[460px] sm:w-[26vw]"
       >
+        {/* shared with the bottom-left wave, which is hidden on small
+            screens (a gradient inside a hidden SVG doesn't paint) */}
+        <defs>
+          <linearGradient id="hero-wave-a" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#1f6bff" />
+            <stop offset="100%" stopColor="#9cc4ff" />
+          </linearGradient>
+        </defs>
         <path d="M0 170 C90 150 160 100 250 70 C340 40 430 40 520 0 V170 Z" fill="#dbe8ff" opacity="0.7" />
         <path d="M80 170 C170 150 230 112 310 92 C390 72 450 68 520 40 V170 Z" fill="url(#hero-wave-a)" />
       </svg>

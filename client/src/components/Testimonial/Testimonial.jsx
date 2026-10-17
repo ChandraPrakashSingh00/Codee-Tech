@@ -3,6 +3,9 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { RiDoubleQuotesR } from "react-icons/ri";
 import { EASE, revealProps } from "../motion/Reveal";
+import { useMediaQuery } from "../motion/ScrollEffects";
+import DotGrid from "../motion/DotGrid";
+import Swoosh from "../motion/Swoosh";
 
 /* ============================================================
    CLIENT STORIES
@@ -55,19 +58,6 @@ const ARROW_INSET = "calc(50% - var(--card-w) * 1.47 - 80px)";
 
 /* ---------- helpers ---------- */
 
-function useMedia(query) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
-
-  useEffect(() => {
-    const list = window.matchMedia(query);
-    const update = () => setMatches(list.matches);
-    list.addEventListener("change", update);
-    return () => list.removeEventListener("change", update);
-  }, [query]);
-
-  return matches;
-}
-
 // Shortest signed distance from the active slide: -1 = left, 1 = right.
 function slideOffset(index, active, count) {
   let offset = (index - active) % count;
@@ -79,22 +69,6 @@ function slideOffset(index, active, count) {
 /* ============================================================
    DECORATION
 ============================================================ */
-
-function DotGrid({ cols, rows, className }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`pointer-events-none absolute hidden md:block ${className}`}
-      style={{
-        width: cols * 23,
-        height: rows * 23,
-        backgroundImage: "radial-gradient(#8fb4f2 1.6px, transparent 1.8px)",
-        backgroundSize: "23px 23px",
-        opacity: 0.7,
-      }}
-    />
-  );
-}
 
 function CornerWaves({ className, flip = false }) {
   return (
@@ -126,38 +100,6 @@ function CornerWaves({ className, flip = false }) {
         fill={`url(#cx-wave-front-${flip ? "r" : "l"})`}
       />
     </svg>
-  );
-}
-
-// Hand-drawn swoosh under "Trusted by clients." — wipes in left to
-// right when the header reveals (it follows the parent's variants;
-// a clipped element can't watch its own visibility).
-const swooshVariants = {
-  hidden: { clipPath: "inset(0 100% 0 0)" },
-  show: { clipPath: "inset(0 0% 0 0)", transition: { duration: 0.9, delay: 0.55, ease: EASE } },
-};
-
-function Swoosh() {
-  return (
-    <motion.span
-      aria-hidden="true"
-      variants={swooshVariants}
-      className="pointer-events-none absolute -bottom-2 left-[15%] block h-[12px] w-[64%] sm:-bottom-3 sm:h-[16px]"
-    >
-      <svg viewBox="0 0 400 26" preserveAspectRatio="none" className="block h-full w-full">
-        <defs>
-          <linearGradient id="cx-swoosh" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#1662f0" />
-            <stop offset="70%" stopColor="#3d86ff" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#8db8ff" stopOpacity="0.35" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M3 21 C 96 9, 246 2, 398 6 C 250 7, 112 14, 7 25 C 3 25.6, 1 22, 3 21 Z"
-          fill="url(#cx-swoosh)"
-        />
-      </svg>
-    </motion.span>
   );
 }
 
@@ -468,8 +410,8 @@ function ArrowButton({ direction, onClick, className = "", style }) {
 export default function Testimonials() {
   const count = testimonials.length;
   const reduceMotion = useReducedMotion();
-  const wide = useMedia("(min-width: 1280px)");
-  const roomy = useMedia("(min-width: 700px)");
+  const wide = useMediaQuery("(min-width: 1280px)");
+  const roomy = useMediaQuery("(min-width: 700px)");
 
   const stageRef = useRef(null);
   const pannedAt = useRef(0);
@@ -624,7 +566,7 @@ export default function Testimonials() {
               <span className="bg-[linear-gradient(90deg,#1157ea,#2f7cff)] bg-clip-text text-transparent">
                 Trusted by clients.
               </span>
-              <Swoosh />
+              <Swoosh className="-bottom-2 left-[15%] h-[12px] w-[64%] sm:-bottom-3 sm:h-[16px]" />
             </span>
             <DoodleArrow />
           </h2>
