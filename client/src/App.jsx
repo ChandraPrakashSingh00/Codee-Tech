@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import {
   BrowserRouter,
   Routes,
@@ -26,6 +27,11 @@ import AIAssistant from "./components/AI/AIAssistant";
 import WhatsAppButton from "./components/WhatsAppButton/WhatsAppButton";
 import ProtectedRoute from "./pages/Admin/ProtectedRoute";
 import IntershipForm from "./components/layout/form/IntershipForm";
+
+// Motion layer (bol7-style animations)
+import SmoothScroll from "./components/motion/SmoothScroll";
+import IntroOverlay from "./components/motion/IntroOverlay";
+import ScrollProgress from "./components/motion/ScrollProgress";
 
 /* ============================================================
    LAZY LOADED ROUTES
@@ -142,13 +148,38 @@ function HiddenAdminShortcut() {
 }
 
 /* ============================================================
+   PAGE TRANSITION
+   Remounts on every route change so each page rises in.
+============================================================ */
+
+function PageTransition({ children }) {
+  const { pathname } = useLocation();
+
+  return (
+    <div key={pathname} className="cx-page">
+      {children}
+    </div>
+  );
+}
+
+/* ============================================================
    APP
 ============================================================ */
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <BrowserRouter>
+
+        {/* ====================================================
+            MOTION LAYER
+        ==================================================== */}
+
+        <SmoothScroll />
+
+        <IntroOverlay />
+
+        <ScrollProgress />
 
         {/* ====================================================
             SCROLL TO TOP
@@ -177,6 +208,7 @@ function App() {
             <div className="min-h-screen bg-white" />
           }
         >
+          <PageTransition>
           <Routes>
 
             {/* ==================================================
@@ -351,6 +383,7 @@ function App() {
             />
 
           </Routes>
+          </PageTransition>
         </Suspense>
 
 
@@ -372,7 +405,7 @@ function App() {
         <WhatsAppButton />
 
       </BrowserRouter>
-    </>
+    </MotionConfig>
   );
 }
 

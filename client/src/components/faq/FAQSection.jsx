@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   ChevronDown,
@@ -7,6 +8,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { revealProps, tiltParent, tiltVariants } from "../motion/Reveal";
 
 /*
 ============================================================
@@ -156,7 +158,8 @@ function FAQSection({
             LEFT CONTENT
         =================================================== */}
 
-        <div
+        <motion.div
+          {...revealProps()}
           className="
             lg:sticky
             lg:top-28
@@ -362,7 +365,7 @@ function FAQSection({
               Still unsure? We're just a message away.
             </span>
           </div>
-        </div>
+        </motion.div>
 
         {/* ===================================================
             RIGHT FAQ ACCORDION
@@ -383,13 +386,24 @@ function FAQSection({
               lg:p-5
             "
           >
-            <div className="space-y-3">
+            {/* questions tilt up into place one after another */}
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={tiltParent(0.08)}
+              style={{ perspective: 1200 }}
+              className="space-y-3"
+            >
               {faqs.map((faq, index) => {
                 const isOpen = openIndex === index;
 
                 return (
-                  <div
+                  <motion.div
                     key={`${faq.question}-${index}`}
+                    variants={tiltVariants}
+                  >
+                  <div
                     className={`
                       overflow-hidden
                       rounded-2xl
@@ -574,9 +588,10 @@ function FAQSection({
                       </div>
                     </div>
                   </div>
+                  </motion.div>
                 );
               })}
-            </div>
+            </motion.div>
           </div>
 
           {/* =================================================

@@ -5,19 +5,26 @@ import React, {
 } from "react";
 import {
   Link,
+  useLocation,
   useNavigate,
 } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Menu,
   X,
   Sparkles,
 } from "lucide-react";
+import { getLenis } from "../../motion/SmoothScroll";
+import { RotateLabel } from "../../motion/Reveal";
 
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [hovered, setHovered] = useState(null);
 
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   /*
   ============================================================
@@ -170,16 +177,47 @@ function Navbar() {
   */
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!mobileOpen) return undefined;
+
+    // pause smooth scrolling so the page behind the menu stays put
+    const lenis = getLenis();
+
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
 
     return () => {
       document.body.style.overflow = "";
+      lenis?.start();
     };
   }, [mobileOpen]);
+
+  /*
+  ============================================================
+    SCROLLED STATE (soft shadow under the bar)
+  ============================================================
+  */
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 8);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  // the sliding underline rests on the current page
+  const activeHref =
+    navItems.find((item) =>
+      item.href === "/"
+        ? pathname === "/" || pathname === "/home"
+        : pathname.startsWith(item.href)
+    )?.href ?? null;
+  const underlineHref = hovered ?? activeHref;
 
   /*
   ============================================================
@@ -211,7 +249,11 @@ function Navbar() {
           NAVBAR
       ===================================================== */}
 
-      <header className="fixed left-0 right-0 top-0 z-[100] w-full bg-white">
+      <header
+        className={`fixed left-0 right-0 top-0 z-[100] w-full bg-white transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_10px_30px_-18px_rgba(25,27,31,0.25)]" : ""
+        }`}
+      >
 
         <nav
           className="
@@ -303,12 +345,17 @@ function Navbar() {
 
               2xl:gap-9
             "
+            onMouseLeave={() => setHovered(null)}
           >
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.href}
+                onMouseEnter={() => setHovered(item.href)}
+                onFocus={() => setHovered(item.href)}
+                onBlur={() => setHovered(null)}
                 className="
+                  relative
                   flex
                   items-center
                   whitespace-nowrap
@@ -327,6 +374,16 @@ function Navbar() {
                 "
               >
                 {item.name}
+
+                {/* sliding underline (follows the hovered link) */}
+                {underlineHref === item.href && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-[14px] h-[2px] rounded-full bg-[#086FFD]"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                )}
               </Link>
             ))}
           </div>
@@ -338,6 +395,8 @@ function Navbar() {
           <Link
             to="/contact"
             className="
+              cx-shine
+              cx-rotate-host
               group
               hidden
               h-[38px]
@@ -370,7 +429,7 @@ function Navbar() {
               2xl:mr-12
             "
           >
-            Get In Touch
+            <RotateLabel primary="Get In Touch" secondary="Let's Talk" />
 
             <ArrowRight
               size={15}

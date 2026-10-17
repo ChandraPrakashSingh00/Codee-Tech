@@ -5,7 +5,6 @@ import FAQSection from "../../components/faq/FAQSection";
 import Testimonials from "../../components/Testimonial/Testimonial";
 import WhyChooseMe from "../../components/WhyChooseMe/WhyChooseMe";
 import DevProcess from "../../components/Development/DevProcess";
-
 import SEO from "../../components/SEO/SEO";
 import { organizationSchema, websiteSchema } from "../../data/organizationSchema";
 

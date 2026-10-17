@@ -1,4 +1,5 @@
-import React from "react";
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   Lightbulb,
   ClipboardList,
@@ -8,6 +9,7 @@ import {
   Rocket,
   Headphones,
 } from "lucide-react";
+import { revealProps } from "../motion/Reveal";
 
 const processSteps = [
   {
@@ -61,13 +63,35 @@ const processSteps = [
   },
 ];
 
+// A step stays dim until the drawn line reaches it.
+function LitStep({ progress, index, total, className, children }) {
+  const at = (index + 0.5) / total;
+  const opacity = useTransform(progress, [at - 0.08, at], [0.3, 1]);
+
+  return (
+    <motion.div style={{ opacity }} className={className}>
+      {children}
+    </motion.div>
+  );
+}
+
 const DevelopmentProcess = () => {
+  // the timeline line draws itself as the section scrolls
+  const desktopRef = useRef(null);
+  const mobileRef = useRef(null);
+  const springy = { stiffness: 120, damping: 28, mass: 0.4 };
+
+  const { scrollYProgress: desktopScroll } = useScroll({ target: desktopRef, offset: ["start 0.8", "end 0.55"] });
+  const { scrollYProgress: mobileScroll } = useScroll({ target: mobileRef, offset: ["start 0.75", "end 0.6"] });
+  const desktopProgress = useSpring(desktopScroll, springy);
+  const mobileProgress = useSpring(mobileScroll, springy);
+
   return (
     <section className="relative overflow-hidden bg-[#191b1f] py-7 sm:py-9 lg:py-10">
       <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
 
         {/* ================= HEADER ================= */}
-        <div className="mx-auto mb-7 max-w-3xl text-center sm:mb-9 lg:mb-10">
+        <motion.div {...revealProps()} className="mx-auto mb-7 max-w-3xl text-center sm:mb-9 lg:mb-10">
           <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#086ffd]/30 bg-[#086ffd]/10 px-3.5 py-1">
             <span className="h-1.5 w-1.5 rounded-full bg-[#086ffd]" />
 
@@ -77,21 +101,19 @@ const DevelopmentProcess = () => {
           </div>
 
           <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[40px]">
-            Our{" "}
-            <span className="text-[#086ffd]">
-              Development Process
-            </span>
-          </h2>
+  Our Development{" "}
+  <span className="text-[#086ffd]">Process</span>
+</h2>
 
           <p className="mx-auto mt-2 max-w-2xl text-[11px] leading-5 text-white/45 sm:text-xs sm:leading-6">
             From concept to launch, our structured process transforms ideas
             into scalable, reliable and impactful digital solutions.
           </p>
-        </div>
+        </motion.div>
 
         {/* ================= DESKTOP TIMELINE ================= */}
         <div className="hidden lg:block">
-          <div className="relative mx-auto min-h-[340px] w-full">
+          <div ref={desktopRef} className="relative mx-auto min-h-[340px] w-full">
 
             {/* Timeline Line */}
             <div
@@ -116,9 +138,13 @@ const DevelopmentProcess = () => {
                 z-0
                 h-[2px]
                 -translate-y-1/2
-                bg-[#086ffd]/70
               "
-            />
+            >
+              <motion.div
+                style={{ scaleX: desktopProgress }}
+                className="h-full w-full origin-left bg-[#086ffd]/70 shadow-[0_0_12px_rgba(8,111,253,0.6)]"
+              />
+            </div>
 
             {/* Steps */}
             <div className="relative z-10 grid min-h-[340px] grid-cols-7">
@@ -127,8 +153,11 @@ const DevelopmentProcess = () => {
                 const isTop = index % 2 === 0;
 
                 return (
-                  <div
+                  <LitStep
                     key={step.number}
+                    progress={desktopProgress}
+                    index={index}
+                    total={processSteps.length}
                     className="group relative min-h-[340px]"
                   >
 
@@ -344,7 +373,7 @@ const DevelopmentProcess = () => {
                       </div>
                     </div>
 
-                  </div>
+                  </LitStep>
                 );
               })}
             </div>
@@ -353,11 +382,13 @@ const DevelopmentProcess = () => {
 
         {/* ================= MOBILE / TABLET ================= */}
         <div className="lg:hidden">
-          <div className="relative mx-auto max-w-2xl">
+          <div ref={mobileRef} className="relative mx-auto max-w-2xl">
 
             {/* Vertical Line */}
-            <div
+            <motion.div
+              style={{ scaleY: mobileProgress }}
               className="
+                origin-top
                 absolute
                 bottom-5
                 left-[29px]
@@ -371,12 +402,15 @@ const DevelopmentProcess = () => {
             />
 
             <div className="space-y-3.5">
-              {processSteps.map((step) => {
+              {processSteps.map((step, index) => {
                 const Icon = step.icon;
 
                 return (
-                  <div
+                  <LitStep
                     key={step.number}
+                    progress={mobileProgress}
+                    index={index}
+                    total={processSteps.length}
                     className="group relative flex items-start gap-3.5"
                   >
 
@@ -495,7 +529,7 @@ const DevelopmentProcess = () => {
                       </p>
                     </div>
 
-                  </div>
+                  </LitStep>
                 );
               })}
             </div>

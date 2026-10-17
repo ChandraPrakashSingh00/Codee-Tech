@@ -1,8 +1,18 @@
+import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { services } from "../../data/services";
+import { revealProps, tiltParent, tiltVariants } from "../motion/Reveal";
+import { FanItem, useDesktopMotion, useFanProgress } from "../motion/ScrollEffects";
 
 function ServicesSection() {
+  // desktop: cards fan out of a stack as the row scrolls in;
+  // smaller screens: they tilt up one after another
+  const gridRef = useRef(null);
+  const fanProgress = useFanProgress(gridRef);
+  const fan = useDesktopMotion();
+
   return (
     <section
       id="services"
@@ -52,7 +62,8 @@ function ServicesSection() {
             SECTION HEADER
         ===================================================== */}
 
-        <div
+        <motion.div
+          {...revealProps()}
           className="
             mx-auto
             mb-14
@@ -123,13 +134,19 @@ function ServicesSection() {
             infrastructure, we create digital solutions that help
             your business move forward.
           </p>
-        </div>
+        </motion.div>
 
         {/* =====================================================
             SERVICES GRID
         ===================================================== */}
 
-        <div
+        <motion.div
+          ref={gridRef}
+          initial={fan ? false : "hidden"}
+          whileInView={fan ? undefined : "show"}
+          viewport={{ once: true, amount: 0.15 }}
+          variants={tiltParent(0.1)}
+          style={{ perspective: 1400 }}
           className="
             grid
             grid-cols-1
@@ -139,16 +156,16 @@ function ServicesSection() {
             lg:gap-6
           "
         >
-          {services.map((service) => {
+          {services.map((service, index) => {
             const Icon = service.icon;
 
-            return (
+            const card = (
               <div
-                key={service.id}
                 className="
                   group
                   relative
                   flex
+                  h-full
                   min-h-[350px]
                   flex-col
                   overflow-hidden
@@ -299,8 +316,24 @@ function ServicesSection() {
                 />
               </div>
             );
+
+            return fan ? (
+              <FanItem
+                key={service.id}
+                progress={fanProgress}
+                index={index}
+                count={services.length}
+                className="h-full"
+              >
+                {card}
+              </FanItem>
+            ) : (
+              <motion.div key={service.id} variants={tiltVariants} className="h-full">
+                {card}
+              </motion.div>
+            );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
-import React from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { MapPin, Phone, Mail } from "lucide-react";
 
 import {
@@ -10,6 +10,14 @@ import {
 } from "react-icons/fa";
 
 import { FaXTwitter } from "react-icons/fa6";
+
+// Footer columns rise in one after another as the footer appears.
+const column = (index) => ({
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.3 },
+  transition: { duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] },
+});
 
 function Footer() {
   const currentYear = new Date().getFullYear();
@@ -135,7 +143,7 @@ function Footer() {
               BRAND / CONTACT
           ================================================= */}
 
-          <div>
+          <motion.div {...column(0)}>
             {/* Logo */}
 
             <Link
@@ -236,13 +244,13 @@ function Footer() {
               <Mail size={17} />
               <span>codecpstechnologies@gmail.com</span>
             </a>
-          </div>
+          </motion.div>
 
           {/* =================================================
               QUICK LINKS
           ================================================= */}
 
-          <div>
+          <motion.div {...column(1)}>
             <FooterTitle>Quick Links</FooterTitle>
 
             <div className="mt-5 space-y-3.5">
@@ -255,13 +263,13 @@ function Footer() {
                 </FooterLink>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* =================================================
               SERVICES
           ================================================= */}
 
-          <div>
+          <motion.div {...column(2)}>
             <FooterTitle>What We Do</FooterTitle>
 
             <div className="mt-5 space-y-3.5">
@@ -274,13 +282,13 @@ function Footer() {
                 </FooterLink>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* =================================================
               NEWSLETTER
           ================================================= */}
 
-          <div>
+          <motion.div {...column(3)}>
             <FooterTitle>Newsletter</FooterTitle>
 
             <p
@@ -408,14 +416,15 @@ function Footer() {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* =====================================================
             BOTTOM BAR
         ===================================================== */}
 
-        <div
+        <motion.div
+          {...column(4)}
           className="
             mt-10
             border-t
@@ -502,7 +511,7 @@ function Footer() {
               </Link>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* =====================================================

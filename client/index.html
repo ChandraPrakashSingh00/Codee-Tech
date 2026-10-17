@@ -10,6 +10,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#086FFD" />
 
+    <!-- Intro: keep the page hidden until the intro overlay mounts.
+         Same conditions as shouldPlayIntro() in IntroOverlay.jsx:
+         once per session, never for admin/verify, reduced motion
+         or crawlers (so bots always see the real content). -->
+    <style>
+      html[data-boot="intro"], html[data-boot="intro"] body { background: #0a0f1c; }
+      html[data-boot="intro"] #root { opacity: 0; pointer-events: none; }
+    </style>
+    <script>
+      (function () {
+        var seen = false;
+        try { seen = sessionStorage.getItem("codecps:intro") === "seen"; } catch (e) {}
+        if (
+          !seen &&
+          !/^\/(admin|verify)/.test(location.pathname) &&
+          !/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent) &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.dataset.boot = "intro";
+        }
+      })();
+    </script>
+
     <!-- Primary SEO -->
     <title>
       CodeCPS Technologies - Custom Software, Web, Mobile & AI Development Company
