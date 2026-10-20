@@ -28,7 +28,6 @@ function Footer() {
     { name: "Services", href: "/service" },
     { name: "Product", href: "/product" },
     { name: "Careers", href: "/career" },
-    { name: "Blog", href: "/blog" },
     { name: "Contact Us", href: "/contact" },
   ];
 

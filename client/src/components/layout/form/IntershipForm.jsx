@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Award,
@@ -8,16 +10,37 @@ import {
   CheckCircle2,
   Clock3,
   Code2,
+  FileText,
   GraduationCap,
   Laptop,
   Loader2,
+  Mail,
+  MessageSquareText,
+  Phone,
   Send,
   ShieldCheck,
   Sparkles,
+  UserRound,
   Users,
 } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import SEO from "../../SEO/SEO";
 import { applyInternship } from "../../../services/api";
+import { revealProps } from "../../motion/Reveal";
+import DotGrid from "../../motion/DotGrid";
+import {
+  Accent,
+  BlueBand,
+  CONTAINER,
+  DISPLAY_FONT,
+  FormField,
+  INPUT_CLASS,
+  PageHero,
+  SectionHeading,
+  SectionLabel,
+  SelectChevron,
+  cardEntrance,
+} from "../../page-kit/PageKit";
 
 /* ============================================================
    INTERNSHIP POSITIONS
@@ -309,35 +332,6 @@ function InternshipForm() {
   };
 
   /* ============================================================
-     INPUT CLASS
-  ============================================================ */
-
-  const inputClass = `
-    h-12 w-full rounded-xl
-    border border-[#191b1f]/10
-    bg-[#f8fafc]
-    px-4
-    text-sm
-    text-[#191b1f]
-    outline-none
-    transition-all
-    duration-300
-    placeholder:text-[#191b1f]/35
-    focus:border-[#086FFD]/50
-    focus:bg-white
-    focus:ring-4
-    focus:ring-[#086FFD]/10
-  `;
-
-  const labelClass = `
-    mb-2
-    block
-    text-xs
-    font-semibold
-    text-[#191b1f]
-  `;
-
-  /* ============================================================
      SUCCESS SCREEN
   ============================================================ */
 
@@ -350,113 +344,50 @@ function InternshipForm() {
           path="/internshipform"
         />
 
-        <main className="min-h-screen bg-[#f8fafc] px-5 py-20 sm:px-8 lg:px-10">
-          <div className="mx-auto flex min-h-[70vh] max-w-2xl items-center justify-center">
-            <div
-              className="
-                w-full
-                rounded-[28px]
-                border
-                border-[#191b1f]/8
-                bg-white
-                px-6
-                py-12
-                text-center
-                shadow-[0_25px_80px_rgba(15,23,42,0.08)]
-                sm:px-10
-              "
+        <main
+          style={DISPLAY_FONT}
+          className="relative min-h-screen overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f5f9ff_100%)] px-5 py-20 text-[#0d1b3e] sm:px-8 lg:px-10"
+        >
+          <span aria-hidden="true" className="pointer-events-none absolute -left-16 -top-24 h-[230px] w-[230px] rounded-full bg-[#e6effd]" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-24 -top-28 h-[180px] w-[180px] rounded-full bg-[linear-gradient(150deg,#1557e0,#4b93ff)]"
+            style={{ animation: "cx-morph 16s ease-in-out infinite" }}
+          />
+          <DotGrid cols={6} rows={3} gap={20} accent className="right-8 top-10" />
+
+          <div className="relative mx-auto flex min-h-[70vh] max-w-2xl items-center justify-center">
+            <motion.div
+              {...revealProps()}
+              className="w-full rounded-[28px] border border-[#0d1b3e]/[0.06] bg-white p-8 text-center shadow-[0_30px_70px_-34px_rgba(15,23,42,0.35)] sm:p-12"
             >
-              <div
-                className="
-                  mx-auto
-                  flex
-                  h-20
-                  w-20
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-[#086FFD]/10
-                "
-              >
-                <CheckCircle2
-                  size={42}
-                  className="text-[#086FFD]"
-                />
+              <span className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-[radial-gradient(circle_at_50%_35%,#f5f9ff,#e0eafc)] shadow-[inset_0_2px_6px_rgba(255,255,255,0.9)]">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-[linear-gradient(145deg,#3d86ff,#0b4fd6)] text-white shadow-[0_14px_28px_-10px_rgba(22,98,240,0.8)]">
+                  <CheckCircle2 size={32} />
+                </span>
+              </span>
+
+              <div className="mt-7">
+                <SectionLabel icon={Sparkles}>Application Received</SectionLabel>
               </div>
 
-              <div
-                className="
-                  mx-auto
-                  mt-6
-                  inline-flex
-                  items-center
-                  gap-2
-                  rounded-full
-                  border
-                  border-[#086FFD]/15
-                  bg-[#086FFD]/5
-                  px-3.5
-                  py-1.5
-                  text-xs
-                  font-semibold
-                  text-[#086FFD]
-                "
-              >
-                <Sparkles size={13} />
-                Application Received
-              </div>
-
-              <h1
-                className="
-                  mt-4
-                  text-3xl
-                  font-bold
-                  tracking-tight
-                  text-[#191b1f]
-                  sm:text-4xl
-                "
-              >
-                Application Submitted!
+              <h1 className="mt-5 text-[34px] font-bold leading-tight tracking-[-0.03em] sm:text-[44px]">
+                Application <Accent>Submitted!</Accent>
               </h1>
 
-              <p
-                className="
-                  mx-auto
-                  mt-3
-                  max-w-lg
-                  text-sm
-                  leading-6
-                  text-[#191b1f]/55
-                "
-              >
-                Thank you for applying to CodeCPS Technologies.
-                Our team will review your application and contact
-                you through the email or phone number provided.
+              <p className="mx-auto mt-5 max-w-[480px] text-[15px] leading-[1.75] text-[#5b6b8c] sm:text-[16px]">
+                Thank you for applying to CodeCPS Technologies. Our team will
+                review your application and contact you through the email or
+                phone number provided.
               </p>
 
               {form.position && (
-                <div
-                  className="
-                    mx-auto
-                    mt-7
-                    max-w-md
-                    rounded-2xl
-                    border
-                    border-[#086FFD]/15
-                    bg-[#086FFD]/5
-                    p-5
-                    text-left
-                  "
-                >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#086FFD]">
+                <div className="mx-auto mt-7 max-w-[420px] rounded-[18px] border border-[#1662f0]/15 bg-[#f5f9ff] p-5">
+                  <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1662f0]">
                     Applied Position
                   </p>
-
-                  <p className="mt-1 text-base font-bold text-[#191b1f]">
-                    {form.position}
-                  </p>
-
-                  <p className="mt-1 text-xs text-[#191b1f]/50">
+                  <p className="mt-1.5 text-[18px] font-bold text-[#0d1b3e]">{form.position}</p>
+                  <p className="mt-1 text-[13.5px] text-[#5b6b8c]">
                     {form.domain} · {form.duration}
                   </p>
                 </div>
@@ -465,28 +396,30 @@ function InternshipForm() {
               <Link
                 to="/internship"
                 className="
+                  cx-shine
                   mt-8
                   inline-flex
+                  h-[50px]
                   items-center
-                  gap-2
-                  rounded-xl
-                  bg-[#086FFD]
-                  px-6
-                  py-3.5
-                  text-sm
-                  font-bold
+                  justify-center
+                  gap-2.5
+                  rounded-full
+                  bg-[#0b63f6]
+                  px-7
+                  text-[15.5px]
+                  font-medium
                   text-white
-                  shadow-[0_8px_25px_rgba(8,111,253,0.20)]
+                  shadow-[0_16px_34px_-14px_rgba(11,99,246,0.85)]
                   transition-all
                   duration-300
                   hover:-translate-y-0.5
-                  hover:bg-[#075ed6]
+                  hover:bg-[#0954d4]
                 "
               >
-                <ArrowLeft size={16} />
+                <ArrowLeft size={17} />
                 Back to Internships
               </Link>
-            </div>
+            </motion.div>
           </div>
         </main>
       </>
@@ -496,6 +429,15 @@ function InternshipForm() {
   /* ============================================================
      MAIN FORM
   ============================================================ */
+
+  const positionDetails = selectedPosition
+    ? [
+        { icon: Code2, label: "Domain", value: selectedPosition.domain },
+        { icon: Clock3, label: "Duration", value: selectedPosition.duration },
+        { icon: Laptop, label: "Work Mode", value: selectedPosition.location },
+        { icon: GraduationCap, label: "Eligibility", value: selectedPosition.experience },
+      ].filter((detail) => detail.value)
+    : [];
 
   return (
     <>
@@ -510,911 +452,367 @@ function InternshipForm() {
         path="/internshipform"
       />
 
-      <main className="min-h-screen bg-[#f8fafc] text-[#191b1f]">
-
+      <main style={DISPLAY_FONT} className="min-h-screen w-full overflow-x-hidden bg-white text-[#0d1b3e]">
         {/* =====================================================
-            TOP HERO
+            HERO
         ===================================================== */}
 
-        <section
-          className="
-            relative
-            overflow-hidden
-            bg-[#191b1f]
-            px-5
-            pb-12
-            pt-24
-            sm:px-8
-            sm:pb-14
-            sm:pt-28
-            lg:px-10
-            lg:pb-16
-          "
-        >
-          <div className="relative mx-auto max-w-[1000px]">
-
-            {/* Back - CENTERED */}
-
-            <div className="flex justify-center">
-              <Link
-                to="/internship"
-                className="
-                  inline-flex
-                  items-center
-                  gap-2
-                  rounded-full
-                  border
-                  border-white/10
-                  bg-white/[0.04]
-                  px-4
-                  py-2
-                  text-xs
-                  font-medium
-                  text-white/55
-                  transition-all
-                  duration-300
-                  hover:border-white/20
-                  hover:bg-white/[0.08]
-                  hover:text-white
-                "
-              >
-                <ArrowLeft size={14} />
-                Back to Internship Opportunities
-              </Link>
-            </div>
-
-            <div className="mt-8 text-center">
-
-              <span
-                className="
-                  inline-flex
-                  items-center
-                  gap-2
-                  rounded-full
-                  border
-                  border-white/10
-                  bg-white/[0.04]
-                  px-3.5
-                  py-1.5
-                  text-[10px]
-                  font-bold
-                  uppercase
-                  tracking-[0.16em]
-                  text-[#086FFD]
-                "
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#086FFD]" />
-                Internship Application
-              </span>
-
-              <h1
-                className="
-                  mx-auto
-                  mt-4
-                  max-w-3xl
-                  text-3xl
-                  font-bold
-                  leading-tight
-                  tracking-tight
-                  text-white
-                  sm:text-4xl
-                  lg:text-5xl
-                "
-              >
-                Start your journey with
-                <span className="text-[#086FFD]">
-                  {" "}
-                  CodeCPS.
-                </span>
-              </h1>
-
-              <p
-                className="
-                  mx-auto
-                  mt-3
-                  max-w-2xl
-                  text-sm
-                  leading-6
-                  text-white/55
-                  sm:text-base
-                "
-              >
-                Tell us about yourself and choose the internship
-                opportunity that matches your skills and interests.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          crumb="Apply"
+          parent={{ to: "/internship", label: "Internship" }}
+          label="Internship Application"
+          labelIcon={GraduationCap}
+          title={
+            <>
+              Start your journey
+              <br /> with <Accent large>CodeCPS.</Accent>
+            </>
+          }
+          intro="Tell us about yourself and choose the internship opportunity that matches your skills and interests."
+        />
 
         {/* =====================================================
-            FORM AREA
+            POSITION SUMMARY + FORM
         ===================================================== */}
 
-        <section className="px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
-          <div
-            className="
-              mx-auto
-              grid
-              max-w-[1200px]
-              grid-cols-1
-              gap-7
-              lg:grid-cols-[0.72fr_1.28fr]
-              lg:items-start
-            "
-          >
+        <section className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
+          <span aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/3 h-[260px] w-[260px] rounded-full bg-[linear-gradient(200deg,#d3e3fc,#eef4ff)]" />
+          <DotGrid cols={4} rows={4} gap={20} className="bottom-10 left-6" />
 
-            {/* =================================================
-                LEFT POSITION SUMMARY
-            ================================================= */}
+          <div className={`${CONTAINER} grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10`}>
+            {/* position summary */}
+            <aside className="lg:sticky lg:top-28">
+              <motion.div {...cardEntrance}>
+                <BlueBand className="p-7 sm:p-8">
+                  {selectedPosition ? (
+                    <>
+                      <SectionLabel light align="left">Applying For</SectionLabel>
 
-            <aside className="lg:sticky lg:top-24">
-
-              {selectedPosition ? (
-                <div
-                  className="
-                    overflow-hidden
-                    rounded-[24px]
-                    border
-                    border-[#191b1f]/8
-                    bg-white
-                    shadow-[0_15px_50px_rgba(15,23,42,0.06)]
-                  "
-                >
-                  {/* Blue Header */}
-
-                  <div
-                    className="
-                      relative
-                      overflow-hidden
-                      bg-[#086FFD]
-                      p-6
-                    "
-                  >
-                    <div className="relative">
-
-                      <div
-                        className="
-                          flex
-                          h-11
-                          w-11
-                          items-center
-                          justify-center
-                          rounded-xl
-                          bg-white/15
-                          text-white
-                        "
-                      >
-                        <BriefcaseBusiness size={21} />
-                      </div>
-
-                      <p
-                        className="
-                          mt-5
-                          text-[10px]
-                          font-bold
-                          uppercase
-                          tracking-[0.14em]
-                          text-white/65
-                        "
-                      >
-                        Applying For
-                      </p>
-
-                      <h2
-                        className="
-                          mt-1.5
-                          text-xl
-                          font-bold
-                          leading-tight
-                          text-white
-                        "
-                      >
-                        {selectedPosition.title}
-                      </h2>
-
-                      <p className="mt-2 text-xs text-white/65">
-                        {selectedPosition.department}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Position Details */}
-
-                  <div className="p-6">
-
-                    <div className="space-y-4">
-
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#086FFD]/10 text-[#086FFD]">
-                          <Code2 size={17} />
-                        </div>
-
-                        <div>
-                          <p className="text-[10px] text-[#191b1f]/40">
-                            Domain
-                          </p>
-
-                          <p className="mt-0.5 text-sm font-semibold">
-                            {selectedPosition.domain}
-                          </p>
+                      <div className="mt-5 flex items-start gap-4">
+                        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] bg-white text-[#1662f0] shadow-[0_8px_18px_-8px_rgba(4,30,90,0.6)]">
+                          <BriefcaseBusiness size={22} />
+                        </span>
+                        <div className="min-w-0">
+                          <h2 className="text-[22px] font-bold leading-tight tracking-[-0.02em] sm:text-[24px]">
+                            {selectedPosition.title}
+                          </h2>
+                          <p className="mt-1 text-[13.5px] text-white/70">{selectedPosition.department}</p>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#086FFD]/10 text-[#086FFD]">
-                          <Clock3 size={17} />
-                        </div>
-
-                        <div>
-                          <p className="text-[10px] text-[#191b1f]/40">
-                            Duration
-                          </p>
-
-                          <p className="mt-0.5 text-sm font-semibold">
-                            {selectedPosition.duration}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#086FFD]/10 text-[#086FFD]">
-                          <Laptop size={17} />
-                        </div>
-
-                        <div>
-                          <p className="text-[10px] text-[#191b1f]/40">
-                            Work Mode
-                          </p>
-
-                          <p className="mt-0.5 text-sm font-semibold">
-                            {selectedPosition.location}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#086FFD]/10 text-[#086FFD]">
-                          <GraduationCap size={17} />
-                        </div>
-
-                        <div>
-                          <p className="text-[10px] text-[#191b1f]/40">
-                            Eligibility
-                          </p>
-
-                          <p className="mt-0.5 text-sm font-semibold">
-                            {selectedPosition.experience}
-                          </p>
-                        </div>
-                      </div>
-
-                    </div>
-
-                    {/* Skills */}
-
-                    <div className="mt-7 border-t border-[#191b1f]/8 pt-6">
-
-                      <p
-                        className="
-                          text-[10px]
-                          font-bold
-                          uppercase
-                          tracking-[0.13em]
-                          text-[#191b1f]/40
-                        "
-                      >
-                        Key Technologies
-                      </p>
-
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {selectedPosition.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="
-                              rounded-lg
-                              border
-                              border-[#191b1f]/8
-                              bg-[#f8fafc]
-                              px-2.5
-                              py-1.5
-                              text-[11px]
-                              font-medium
-                              text-[#191b1f]/60
-                            "
-                          >
-                            {skill}
-                          </span>
+                      <ul className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+                        {positionDetails.map(({ icon: Icon, label, value }) => (
+                          <li key={label} className="flex items-center gap-3 rounded-[14px] border border-white/15 bg-white/10 p-3">
+                            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#1662f0]">
+                              <Icon size={16} strokeWidth={2} />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65">{label}</span>
+                              <span className="block text-[14px] font-semibold">{value}</span>
+                            </span>
+                          </li>
                         ))}
-                      </div>
-                    </div>
+                      </ul>
 
-                    {/* Trust */}
-
-                    <div
-                      className="
-                        mt-6
-                        flex
-                        gap-3
-                        rounded-xl
-                        bg-[#086FFD]/5
-                        p-4
-                      "
-                    >
-                      <ShieldCheck
-                        size={18}
-                        className="mt-0.5 shrink-0 text-[#086FFD]"
-                      />
-
-                      <p className="text-xs leading-5 text-[#191b1f]/55">
-                        Your information will only be used for
-                        internship application and recruitment
-                        communication.
+                      {selectedPosition.skills?.length > 0 && (
+                        <>
+                          <p className="mt-6 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                            Key Technologies
+                          </p>
+                          <ul className="mt-2.5 flex flex-wrap gap-2">
+                            {selectedPosition.skills.map((skill) => (
+                              <li key={skill} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[12.5px] font-medium">
+                                {skill}
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <SectionLabel light align="left">Get Started</SectionLabel>
+                      <h2 className="mt-5 text-[24px] font-bold leading-tight tracking-[-0.02em] sm:text-[28px]">
+                        Choose your opportunity
+                      </h2>
+                      <p className="mt-3 text-[15px] leading-[1.7] text-white/80">
+                        Select an internship position from the form to continue
+                        with your application.
                       </p>
-                    </div>
 
-                  </div>
-                </div>
-              ) : (
-                <div
-                  className="
-                    rounded-[24px]
-                    border
-                    border-[#191b1f]/8
-                    bg-white
-                    p-6
-                    shadow-[0_15px_50px_rgba(15,23,42,0.06)]
-                  "
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#086FFD]/10 text-[#086FFD]">
-                    <BriefcaseBusiness size={21} />
-                  </div>
+                      <p className="mt-6 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                        Learn. Build. Grow.
+                      </p>
+                      <ul className="mt-2.5 space-y-2.5">
+                        {[
+                          { icon: BriefcaseBusiness, title: "Real Projects" },
+                          { icon: Users, title: "Mentorship" },
+                          { icon: Award, title: "Certificate" },
+                        ].map(({ icon: Icon, title }) => (
+                          <li key={title} className="flex items-center gap-3 rounded-[14px] border border-white/15 bg-white/10 p-3">
+                            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#1662f0]">
+                              <Icon size={16} strokeWidth={2} />
+                            </span>
+                            <span className="text-[14.5px] font-semibold">{title}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
 
-                  <h2 className="mt-5 text-lg font-bold">
-                    Choose your opportunity
-                  </h2>
-
-                  <p className="mt-2 text-sm leading-6 text-[#191b1f]/55">
-                    Select an internship position from the form
-                    to continue with your application.
+                  <p className="mt-6 flex gap-3 rounded-[14px] bg-white/10 p-3.5 text-[13px] leading-5 text-white/80">
+                    <ShieldCheck size={18} className="mt-0.5 shrink-0" />
+                    Your information will only be used for internship
+                    application and recruitment communication.
                   </p>
-                </div>
-              )}
-
+                </BlueBand>
+              </motion.div>
             </aside>
 
-            {/* =================================================
-                RIGHT FORM
-            ================================================= */}
-
-            <div
+            {/* application form */}
+            <motion.div
+              {...revealProps(0.1, 0.1)}
               className="
-                rounded-[24px]
+                rounded-[26px]
                 border
-                border-[#191b1f]/8
+                border-[#0d1b3e]/[0.06]
                 bg-white
                 p-6
-                shadow-[0_15px_50px_rgba(15,23,42,0.06)]
-                sm:p-8
-                lg:p-9
+                shadow-[0_30px_70px_-34px_rgba(15,23,42,0.35)]
+                sm:p-9
+                lg:p-10
               "
             >
+              <SectionLabel icon={Users} align="left">Candidate Details</SectionLabel>
+              <SectionHeading align="left" lead="Tell us about" accent="yourself." />
+              <p className="mt-5 text-[15px] leading-[1.7] text-[#5b6b8c]">
+                Please provide accurate information so our team can review your
+                application.
+              </p>
 
-              {/* Form Heading */}
-
-              <div className="border-b border-[#191b1f]/8 pb-6">
-
-                <div className="flex items-center gap-3">
-
-                  <div
-                    className="
-                      flex
-                      h-10
-                      w-10
-                      items-center
-                      justify-center
-                      rounded-xl
-                      bg-[#086FFD]/10
-                      text-[#086FFD]
-                    "
-                  >
-                    <Users size={19} />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#086FFD]">
-                      Candidate Details
-                    </p>
-
-                    <h2 className="mt-0.5 text-xl font-bold">
-                      Tell us about yourself
-                    </h2>
-                  </div>
-
-                </div>
-
-                <p className="mt-3 text-sm leading-6 text-[#191b1f]/50">
-                  Please provide accurate information so our team
-                  can review your application.
-                </p>
-
-              </div>
-
-              <form
-                onSubmit={handleSubmit}
-                className="mt-7 space-y-6"
-              >
-
-                {/* POSITION */}
-
-                <div>
-
-                  <label className={labelClass}>
-                    Internship Position
-                  </label>
-
+              <form onSubmit={handleSubmit} className="mt-8 grid gap-5 sm:grid-cols-2">
+                <FormField
+                  id="position"
+                  label="Internship Position"
+                  icon={BriefcaseBusiness}
+                  hint="Your selected position from the internship page is automatically filled here."
+                  className="sm:col-span-2"
+                >
                   <select
+                    id="position"
                     value={selectedPositionId}
                     onChange={handlePositionChange}
-                    required
-                    className={inputClass}
+                    className={`h-[52px] cursor-pointer appearance-none !pr-10 ${INPUT_CLASS}`}
                   >
-                    <option value="">
-                      Select an internship position
-                    </option>
-
+                    <option value="">Select an internship position</option>
                     {INTERNSHIP_POSITIONS.map((position) => (
-                      <option
-                        key={position.id}
-                        value={position.id}
-                      >
+                      <option key={position.id} value={position.id}>
                         {position.title}
                       </option>
                     ))}
                   </select>
+                  <SelectChevron />
+                </FormField>
 
-                  <p className="mt-1.5 text-[11px] text-[#191b1f]/40">
-                    Your selected position from the internship page
-                    is automatically filled here.
-                  </p>
-
-                </div>
-
-                {/* NAME + EMAIL */}
-
-                <div className="grid gap-5 sm:grid-cols-2">
-
-                  <div>
-                    <label className={labelClass}>
-                      Full Name *
-                    </label>
-
-                    <input
-                      name="fullName"
-                      value={form.fullName}
-                      onChange={handleChange}
-                      placeholder="Enter your full name"
-                      required
-                      className={inputClass}
-                    />
-                  </div>
-
-                  <div>
-                    <label className={labelClass}>
-                      Email Address *
-                    </label>
-
-                    <input
-                      type="email"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder="you@example.com"
-                      required
-                      className={inputClass}
-                    />
-                  </div>
-
-                </div>
-
-                {/* PHONE + COLLEGE */}
-
-                <div className="grid gap-5 sm:grid-cols-2">
-
-                  <div>
-                    <label className={labelClass}>
-                      Phone Number *
-                    </label>
-
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={form.phone}
-                      onChange={handleChange}
-                      placeholder="+91 98765 43210"
-                      required
-                      className={inputClass}
-                    />
-                  </div>
-
-                  <div>
-                    <label className={labelClass}>
-                      College / University
-                    </label>
-
-                    <input
-                      name="college"
-                      value={form.college}
-                      onChange={handleChange}
-                      placeholder="Your college / university"
-                      className={inputClass}
-                    />
-                  </div>
-
-                </div>
-
-                {/* DOMAIN + DURATION */}
-
-                <div className="grid gap-5 sm:grid-cols-2">
-
-                  <div>
-                    <label className={labelClass}>
-                      Internship Domain
-                    </label>
-
-                    <select
-                      name="domain"
-                      value={form.domain}
-                      onChange={handleChange}
-                      className={inputClass}
-                    >
-                      <option value="">
-                        Select domain
-                      </option>
-
-                      {DOMAINS.map((domain) => (
-                        <option key={domain} value={domain}>
-                          {domain}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className={labelClass}>
-                      Internship Duration
-                    </label>
-
-                    <select
-                      name="duration"
-                      value={form.duration}
-                      onChange={handleChange}
-                      className={inputClass}
-                    >
-                      <option value="3–6 Months">
-                        3–6 Months
-                      </option>
-
-                      <option value="3 Months">
-                        3 Months
-                      </option>
-
-                      <option value="6 Months">
-                        6 Months
-                      </option>
-                    </select>
-                  </div>
-
-                </div>
-
-                {/* RESUME */}
-
-                <div>
-
-                  <label className={labelClass}>
-                    Resume Link *
-                  </label>
-
+                <FormField id="fullName" label="Full Name" icon={UserRound} required>
                   <input
+                    id="fullName"
+                    name="fullName"
+                    autoComplete="name"
+                    value={form.fullName}
+                    onChange={handleChange}
+                    placeholder="Enter your full name"
+                    className={`h-[52px] ${INPUT_CLASS}`}
+                  />
+                </FormField>
+
+                <FormField id="email" label="Email Address" icon={Mail} required>
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    className={`h-[52px] ${INPUT_CLASS}`}
+                  />
+                </FormField>
+
+                <FormField id="phone" label="Phone Number" icon={Phone} required>
+                  <input
+                    id="phone"
+                    type="tel"
+                    name="phone"
+                    autoComplete="tel"
+                    value={form.phone}
+                    onChange={handleChange}
+                    placeholder="+91 98765 43210"
+                    className={`h-[52px] ${INPUT_CLASS}`}
+                  />
+                </FormField>
+
+                <FormField id="college" label="College / University" icon={GraduationCap}>
+                  <input
+                    id="college"
+                    name="college"
+                    value={form.college}
+                    onChange={handleChange}
+                    placeholder="Your college / university"
+                    className={`h-[52px] ${INPUT_CLASS}`}
+                  />
+                </FormField>
+
+                <FormField id="domain" label="Internship Domain" icon={Code2}>
+                  <select
+                    id="domain"
+                    name="domain"
+                    value={form.domain}
+                    onChange={handleChange}
+                    className={`h-[52px] cursor-pointer appearance-none !pr-10 ${INPUT_CLASS}`}
+                  >
+                    <option value="">Select domain</option>
+                    {DOMAINS.map((domain) => (
+                      <option key={domain} value={domain}>
+                        {domain}
+                      </option>
+                    ))}
+                  </select>
+                  <SelectChevron />
+                </FormField>
+
+                <FormField id="duration" label="Internship Duration" icon={Clock3}>
+                  <select
+                    id="duration"
+                    name="duration"
+                    value={form.duration}
+                    onChange={handleChange}
+                    className={`h-[52px] cursor-pointer appearance-none !pr-10 ${INPUT_CLASS}`}
+                  >
+                    <option value="3–6 Months">3–6 Months</option>
+                    <option value="3 Months">3 Months</option>
+                    <option value="6 Months">6 Months</option>
+                  </select>
+                  <SelectChevron />
+                </FormField>
+
+                <FormField
+                  id="resumeLink"
+                  label="Resume Link"
+                  icon={FileText}
+                  required
+                  hint="Make sure your resume link is publicly accessible or available to anyone with the link."
+                  className="sm:col-span-2"
+                >
+                  <input
+                    id="resumeLink"
                     type="url"
                     name="resumeLink"
                     value={form.resumeLink}
                     onChange={handleChange}
                     placeholder="Google Drive / OneDrive / Resume URL"
-                    required
-                    className={inputClass}
+                    className={`h-[52px] ${INPUT_CLASS}`}
                   />
+                </FormField>
 
-                  <p className="mt-1.5 text-[11px] text-[#191b1f]/40">
-                    Make sure your resume link is publicly accessible
-                    or available to anyone with the link.
-                  </p>
+                <FormField id="linkedin" label="LinkedIn Profile" icon={FaLinkedin}>
+                  <input
+                    id="linkedin"
+                    type="url"
+                    name="linkedin"
+                    value={form.linkedin}
+                    onChange={handleChange}
+                    placeholder="https://linkedin.com/in/..."
+                    className={`h-[52px] ${INPUT_CLASS}`}
+                  />
+                </FormField>
 
-                </div>
+                <FormField id="github" label="GitHub Profile" icon={FaGithub}>
+                  <input
+                    id="github"
+                    type="url"
+                    name="github"
+                    value={form.github}
+                    onChange={handleChange}
+                    placeholder="https://github.com/..."
+                    className={`h-[52px] ${INPUT_CLASS}`}
+                  />
+                </FormField>
 
-                {/* LINKEDIN + GITHUB */}
-
-                <div className="grid gap-5 sm:grid-cols-2">
-
-                  <div>
-                    <label className={labelClass}>
-                      LinkedIn Profile
-                    </label>
-
-                    <input
-                      type="url"
-                      name="linkedin"
-                      value={form.linkedin}
-                      onChange={handleChange}
-                      placeholder="https://linkedin.com/in/..."
-                      className={inputClass}
-                    />
-                  </div>
-
-                  <div>
-                    <label className={labelClass}>
-                      GitHub Profile
-                    </label>
-
-                    <input
-                      type="url"
-                      name="github"
-                      value={form.github}
-                      onChange={handleChange}
-                      placeholder="https://github.com/..."
-                      className={inputClass}
-                    />
-                  </div>
-
-                </div>
-
-                {/* MESSAGE */}
-
-                <div>
-
-                  <label className={labelClass}>
-                    Message
-                    <span className="ml-1 font-normal text-[#191b1f]/35">
-                      (Optional)
-                    </span>
-                  </label>
-
+                <FormField id="message" label="Message" icon={MessageSquareText} optional className="sm:col-span-2">
                   <textarea
+                    id="message"
                     name="message"
                     value={form.message}
                     onChange={handleChange}
                     rows={5}
                     placeholder="Tell us about yourself, your projects, skills or why you want to join CodeCPS..."
-                    className="
-                      w-full
-                      resize-none
-                      rounded-xl
-                      border
-                      border-[#191b1f]/10
-                      bg-[#f8fafc]
-                      px-4
-                      py-3
-                      text-sm
-                      text-[#191b1f]
-                      outline-none
-                      transition-all
-                      duration-300
-                      placeholder:text-[#191b1f]/35
-                      focus:border-[#086FFD]/50
-                      focus:bg-white
-                      focus:ring-4
-                      focus:ring-[#086FFD]/10
-                    "
+                    className={`min-h-[140px] resize-y py-3.5 ${INPUT_CLASS}`}
                   />
-
-                </div>
-
-                {/* ERROR */}
+                </FormField>
 
                 {error && (
                   <div
-                    className="
-                      flex
-                      gap-3
-                      rounded-xl
-                      border
-                      border-red-200
-                      bg-red-50
-                      px-4
-                      py-3
-                      text-sm
-                      text-red-600
-                    "
+                    role="alert"
+                    className="flex items-start gap-3 rounded-[14px] border border-red-200 bg-red-50 px-4 py-3 text-[14px] font-medium text-red-700 sm:col-span-2"
                   >
-                    <span className="font-bold">!</span>
-                    <span>{error}</span>
+                    <AlertCircle size={18} className="mt-0.5 shrink-0" />
+                    {error}
                   </div>
                 )}
 
-                {/* PRIVACY */}
-
-                <div className="flex gap-3 rounded-xl bg-[#f8fafc] p-4">
-
-                  <ShieldCheck
-                    size={18}
-                    className="mt-0.5 shrink-0 text-[#086FFD]"
-                  />
-
-                  <p className="text-xs leading-5 text-[#191b1f]/50">
-                    By submitting this application, you confirm that
-                    the information provided is accurate and can be
-                    used by CodeCPS Technologies for internship
-                    evaluation and communication.
-                  </p>
-
-                </div>
-
-                {/* SUBMIT */}
+                <p className="flex gap-3 rounded-[14px] bg-[#f6f9ff] p-4 text-[13px] leading-5 text-[#5b6b8c] sm:col-span-2">
+                  <ShieldCheck size={18} className="mt-0.5 shrink-0 text-[#1662f0]" />
+                  By submitting this application, you confirm that the
+                  information provided is accurate and can be used by CodeCPS
+                  Technologies for internship evaluation and communication.
+                </p>
 
                 <button
                   type="submit"
                   disabled={loading}
                   className="
+                    cx-shine
                     group
-                    relative
-                    flex
-                    h-13
+                    inline-flex
+                    h-[54px]
                     w-full
                     items-center
                     justify-center
                     gap-3
-                    overflow-hidden
-                    rounded-xl
-                    bg-[#086FFD]
-                    px-6
-                    py-3.5
-                    text-sm
-                    font-bold
+                    rounded-full
+                    bg-[#0b63f6]
+                    text-[16px]
+                    font-medium
                     text-white
-                    shadow-[0_10px_30px_rgba(8,111,253,0.22)]
+                    shadow-[0_16px_34px_-14px_rgba(11,99,246,0.85)]
                     transition-all
                     duration-300
                     hover:-translate-y-0.5
-                    hover:bg-[#075ed6]
-                    hover:shadow-[0_14px_35px_rgba(8,111,253,0.30)]
+                    hover:bg-[#0954d4]
                     disabled:cursor-not-allowed
-                    disabled:opacity-60
+                    disabled:opacity-70
+                    disabled:hover:translate-y-0
+                    sm:col-span-2
                   "
                 >
-
-                  {/* Shine */}
-
-                  <span
-                    className="
-                      pointer-events-none
-                      absolute
-                      inset-y-0
-                      -left-20
-                      w-16
-                      rotate-12
-                      bg-white/20
-                      blur-sm
-                      transition-all
-                      duration-700
-                      group-hover:left-[110%]
-                    "
-                  />
-
                   {loading ? (
                     <>
-                      <Loader2
-                        size={18}
-                        className="animate-spin"
-                      />
+                      <Loader2 size={18} className="animate-spin" />
                       Submitting Application...
                     </>
                   ) : (
                     <>
                       <Send size={17} />
                       Submit Internship Application
-
-                      <span
-                        className="
-                          flex
-                          h-7
-                          w-7
-                          items-center
-                          justify-center
-                          rounded-full
-                          bg-white/15
-                          transition-all
-                          group-hover:bg-white/25
-                        "
-                      >
-                        <ArrowRight size={15} />
-                      </span>
+                      <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                     </>
                   )}
-
                 </button>
-
               </form>
-            </div>
+            </motion.div>
           </div>
         </section>
-
-        {/* =====================================================
-            BOTTOM TRUST SECTION
-        ===================================================== */}
-
-        <section className="px-5 pb-14 sm:px-8 lg:px-10">
-
-          <div
-            className="
-              mx-auto
-              flex
-              max-w-[1200px]
-              flex-col
-              gap-5
-              rounded-2xl
-              border
-              border-[#191b1f]/8
-              bg-white
-              p-5
-              sm:flex-row
-              sm:items-center
-              sm:justify-between
-              sm:p-6
-            "
-          >
-
-            <div className="flex items-center gap-3">
-
-              <div
-                className="
-                  flex
-                  h-10
-                  w-10
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-xl
-                  bg-[#086FFD]/10
-                  text-[#086FFD]
-                "
-              >
-                <Award size={19} />
-              </div>
-
-              <div>
-                <p className="text-sm font-semibold">
-                  Learn. Build. Grow.
-                </p>
-
-                <p className="mt-0.5 text-xs text-[#191b1f]/45">
-                  Gain practical experience through real-world projects.
-                </p>
-              </div>
-
-            </div>
-
-            <div className="flex flex-wrap gap-4 text-xs text-[#191b1f]/50">
-
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#086FFD]" />
-                Real Projects
-              </span>
-
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#086FFD]" />
-                Mentorship
-              </span>
-
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#086FFD]" />
-                Certificate
-              </span>
-
-            </div>
-
-          </div>
-
-        </section>
-
       </main>
     </>
   );

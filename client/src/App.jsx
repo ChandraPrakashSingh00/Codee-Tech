@@ -65,14 +65,6 @@ const PrivacyPolicy = lazy(() =>
   import("./pages/PrivacyPolicey/PrivacyPolicy")
 );
 
-const Blog = lazy(() =>
-  import("./pages/Blog/Blog")
-);
-
-const BlogPost = lazy(() =>
-  import("./pages/Blog/BlogPost")
-);
-
 /* ============================================================
    INTERNSHIP + CERTIFICATE ROUTES
 ============================================================ */
@@ -288,21 +280,6 @@ function App() {
               <Route
               path="/services/performanceseooptimization"
               element={<PerformanceSeoOptimization />}
-            />
-
-
-            {/* ==================================================
-                BLOG
-            ================================================== */}
-
-            <Route
-              path="/blog"
-              element={<Blog />}
-            />
-
-            <Route
-              path="/blog/:slug"
-              element={<BlogPost />}
             />
 
 

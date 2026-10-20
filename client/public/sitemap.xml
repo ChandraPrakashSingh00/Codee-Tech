@@ -99,36 +99,6 @@
     <priority>0.6</priority>
   </url>
 
-  <!-- Blog -->
-  <url>
-    <loc>https://www.codecpstechnologies.in/blog</loc>
-    <lastmod>2026-08-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Blog Articles -->
-  <url>
-    <loc>https://www.codecpstechnologies.in/blog/why-custom-software-beats-off-the-shelf</loc>
-    <lastmod>2026-08-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.codecpstechnologies.in/blog/ai-automation-for-small-business</loc>
-    <lastmod>2026-08-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.codecpstechnologies.in/blog/choosing-the-right-tech-stack-for-your-web-app</loc>
-    <lastmod>2026-08-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
   <!-- Contact -->
   <url>
     <loc>https://www.codecpstechnologies.in/contact</loc>

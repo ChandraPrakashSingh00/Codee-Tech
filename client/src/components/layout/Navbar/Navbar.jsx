@@ -108,15 +108,9 @@ function Navbar() {
       description: "Start your journey",
     },
     {
-      name: "Blog",
-      href: "/blog",
-      number: "07",
-      description: "Insights & latest updates",
-    },
-    {
       name: "Contact",
       href: "/contact",
-      number: "08",
+      number: "07",
       description: "Let's work together",
     },
   ];

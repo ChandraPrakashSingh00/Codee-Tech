@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Plus } from "lucide-react";
 import { EASE, revealProps, tiltParent, tiltVariants } from "../motion/Reveal";
 import DotGrid from "../motion/DotGrid";
 import PaperPlane from "../motion/PaperPlane";
@@ -288,13 +288,16 @@ export function StepIcon({ icon: Icon, compact = false, invertOnHover = false })
 
 /* ============================================================
    BUTTONS
-   `to` makes a router link; `href` a plain anchor (for #ids).
+   `to` makes a router link; `href` a plain anchor (for #ids,
+   mailto: and tel:). Web addresses open in a new tab.
 ============================================================ */
 
 function ButtonLink({ to, href, className, children }) {
   if (href) {
+    const external = /^https?:\/\//.test(href);
+
     return (
-      <a href={href} className={className}>
+      <a href={href} className={className} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {children}
       </a>
     );
@@ -434,7 +437,7 @@ export function HandNote({ lines, className = "" }) {
    the copy, e.g. a stats band.
 ============================================================ */
 
-export function PageHero({ crumb, label, labelIcon, title, intro, actions, note, children }) {
+export function PageHero({ crumb, parent, label, labelIcon, title, intro, actions, note, children }) {
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f5f9ff_100%)] pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
       {/* background */}
@@ -467,6 +470,14 @@ export function PageHero({ crumb, label, labelIcon, title, intro, actions, note,
               Home
             </Link>
             <ChevronRight size={14} aria-hidden="true" />
+            {parent && (
+              <>
+                <Link to={parent.to} className="transition-colors hover:text-[#1662f0]">
+                  {parent.label}
+                </Link>
+                <ChevronRight size={14} aria-hidden="true" />
+              </>
+            )}
             <span aria-current="page" className="font-medium text-[#1662f0]">
               {crumb}
             </span>
@@ -495,13 +506,15 @@ export function PageHero({ crumb, label, labelIcon, title, intro, actions, note,
 
 /* ============================================================
    VALUE CARDS
-   Icon tile, faint number, title and text; 4 across on wide
-   screens. Items: { icon, title, text }.
+   Icon tile, faint number, title and text; `columns` (3 or 4)
+   across on wide screens. Items: { icon, title, text }.
 ============================================================ */
 
-export function ValueGrid({ items }) {
+const VALUE_COLUMNS = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
+
+export function ValueGrid({ items, columns = 4 }) {
   return (
-    <motion.ul {...tiltGroup()} className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <motion.ul {...tiltGroup()} className={`mt-12 grid gap-5 sm:grid-cols-2 ${VALUE_COLUMNS[columns]}`}>
       {items.map((item, index) => {
         const Icon = item.icon;
 
@@ -539,12 +552,15 @@ export function ValueGrid({ items }) {
 /* ============================================================
    PROCESS STEPS
    Numbered cards joined by arrows that turn blue on hover.
-   Phones get the icon beside the text. Items: { icon, title, text }.
+   Phones get the icon beside the text. One row of 4 or 5 on
+   wide screens. Items: { icon, title, text }.
 ============================================================ */
+
+const STEP_COLUMNS = { 4: "lg:grid-cols-4 lg:gap-8", 5: "lg:grid-cols-5 lg:gap-7" };
 
 export function ProcessSteps({ steps }) {
   return (
-    <motion.ol {...tiltGroup(0.08)} className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+    <motion.ol {...tiltGroup(0.08)} className={`mt-12 grid gap-5 sm:grid-cols-2 ${STEP_COLUMNS[steps.length] ?? STEP_COLUMNS[4]}`}>
       {steps.map((step, index) => (
         <motion.li key={step.title} variants={tiltVariants} className="relative">
           <div
@@ -605,6 +621,91 @@ export function ProcessSteps({ steps }) {
         </motion.li>
       ))}
     </motion.ol>
+  );
+}
+
+/* ============================================================
+   FORM FIELDS
+   A label above an input whose icon sits inside its left edge.
+   Give inputs INPUT_CLASS plus a height (or padding for a
+   textarea); selects add `appearance-none !pr-10` and a
+   <SelectChevron />.
+============================================================ */
+
+export const INPUT_CLASS = `
+  w-full
+  rounded-[14px]
+  border
+  border-[#0d1b3e]/10
+  bg-[#f6f9ff]
+  pl-11
+  pr-4
+  text-[15px]
+  text-[#0d1b3e]
+  outline-none
+  transition-all
+  duration-300
+  placeholder:text-[#0d1b3e]/35
+  hover:border-[#1662f0]/30
+  focus:border-[#1662f0]
+  focus:bg-white
+  focus:ring-4
+  focus:ring-[#1662f0]/10
+`;
+
+export function FormField({ id, label, icon: Icon, optional = false, required = false, hint, className = "", children }) {
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="mb-2 flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0d1b3e]">
+        {label}
+        {required && <span className="text-[#1662f0]" aria-hidden="true">*</span>}
+        {optional && <span className="font-normal text-[#7a88a6]">(optional)</span>}
+      </label>
+      <div className="relative">
+        <Icon
+          size={18}
+          strokeWidth={1.9}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-4 top-[16px] text-[#1662f0]/70"
+        />
+        {children}
+      </div>
+      {hint && <p className="mt-2 text-[12.5px] leading-5 text-[#7a88a6]">{hint}</p>}
+    </div>
+  );
+}
+
+export function SelectChevron() {
+  return (
+    <ChevronDown size={18} aria-hidden="true" className="pointer-events-none absolute right-4 top-[17px] text-[#5b6b8c]" />
+  );
+}
+
+/* ============================================================
+   FAQ LIST
+   Native <details> rows with a + that turns into ×.
+   Items: { question, answer }.
+============================================================ */
+
+export function FaqList({ items }) {
+  return (
+    <motion.div {...tiltGroup(0.06)} className="mx-auto mt-12 max-w-[860px] space-y-3">
+      {items.map((faq) => (
+        <motion.details
+          key={faq.question}
+          variants={tiltVariants}
+          className="group rounded-[20px] border border-[#0d1b3e]/[0.06] bg-white shadow-[0_14px_32px_-24px_rgba(15,23,42,0.35)] open:border-[#1662f0]/25"
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-[16px] font-semibold text-[#0d1b3e] sm:p-6 sm:text-[17px] [&::-webkit-details-marker]:hidden">
+            {faq.question}
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#eaf2ff] text-[#1662f0] transition-all duration-300 group-open:rotate-45 group-open:bg-[#1662f0] group-open:text-white">
+              <Plus size={17} strokeWidth={2.4} />
+            </span>
+          </summary>
+          <p className="px-5 pb-5 text-[14.5px] leading-[1.7] text-[#5b6b8c] sm:px-6 sm:pb-6">{faq.answer}</p>
+        </motion.details>
+      ))}
+    </motion.div>
   );
 }
 
