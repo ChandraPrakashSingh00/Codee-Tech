@@ -284,7 +284,8 @@ function HeroSection() {
           {/* =====================================================
               RIGHT ILLUSTRATION
           ===================================================== */}
-          <div className="relative z-10 mx-auto w-full max-w-[680px]">
+          {/* reaches into the side padding on phones so the floating cards stay readable */}
+          <div className="relative z-10 mx-auto w-full max-w-[680px] max-sm:-mx-3 max-sm:w-[calc(100%+1.5rem)]">
             <HeroIllustration />
           </div>
         </div>

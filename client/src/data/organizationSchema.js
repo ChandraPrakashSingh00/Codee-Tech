@@ -5,7 +5,7 @@ import { COMPANY, getOfficialSameAs } from "./companyInfo";
    ORGANIZATION SCHEMA (JSON-LD)
    ============================================================
    Central builder so the SAME Organization entity (name, url,
-   logo, founder, foundingDate, address, contact, sameAs) is
+   logo, foundingDate, address, contact, sameAs) is
    emitted consistently across every page that includes it.
 
    Uses "@id" so every page reference resolves to ONE entity
@@ -29,10 +29,6 @@ export const organizationSchema = {
   image: `${SITE_URL}/logo.png`,
   description: COMPANY.description,
   foundingDate: COMPANY.foundingDate,
-  founder: {
-    "@type": "Person",
-    name: COMPANY.founder.name,
-  },
   address: {
     "@type": "PostalAddress",
     streetAddress: COMPANY.address.streetAddress,

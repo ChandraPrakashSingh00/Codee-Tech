@@ -107,10 +107,6 @@ function Contact() {
           email: COMPANY.email,
           priceRange: "$$",
           foundingDate: COMPANY.foundingDate,
-          founder: {
-            "@type": "Person",
-            name: COMPANY.founder.name,
-          },
           address: {
             "@type": "PostalAddress",
             streetAddress: COMPANY.address.streetAddress,

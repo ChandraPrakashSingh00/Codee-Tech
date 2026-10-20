@@ -6,7 +6,7 @@
    details FROM HERE instead of hardcoding them again.
 
    Why this file exists:
-   - Keeps name / founder / founding date / address / contact /
+   - Keeps name / founding date / address / contact /
      social links EXACTLY consistent everywhere (important for
      Google Search + Knowledge Panel eligibility).
    - One place to update when real info (e.g. official social
@@ -26,10 +26,6 @@ export const COMPANY = {
   tagline: "Smart Software, Web, Cloud & AI Solutions",
 
   // ---- Founding ----
-  founder: {
-    name: "Chandra Prakash Singh",
-    title: "Founder & Owner",
-  },
   foundingDate: "2025-08-22", // ISO format (YYYY-MM-DD) for schema.org
   foundingDateDisplay: "22 August 2025",
   foundingYear: "2025",
@@ -98,7 +94,7 @@ export const COMPANY = {
       date: "August 2025",
       title: "CodeCPS Technologies Founded",
       description:
-        "Chandra Prakash Singh founded CodeCPS Technologies with a mission to build reliable, scalable digital products for businesses.",
+        "CodeCPS Technologies was founded with a mission to build reliable, scalable digital products for businesses.",
     },
     {
       year: "2025",

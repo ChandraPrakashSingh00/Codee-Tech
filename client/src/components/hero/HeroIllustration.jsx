@@ -9,6 +9,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import useIntroDone from "../motion/useIntroDone";
+import { useMediaQuery } from "../motion/ScrollEffects";
 
 /* ============================================================
    HERO ILLUSTRATION
@@ -26,19 +27,28 @@ const EASE = [0.22, 1, 0.36, 1];
 // scene centre the cards fly out from (in % of the box)
 const CENTER = { x: 44, y: 50 };
 
+// `phone` is where each card sits on phones, where the cards are
+// drawn larger; the right-hand column is measured from the right edge
 const CARDS = [
-  { label: ["Web", "Development"], icon: Globe, left: 6, top: 16, rotate: 3 },
-  { label: ["Mobile App", "Development"], icon: Smartphone, left: 2, top: 33, rotate: -2 },
-  { label: ["AI & ML", "Solutions"], icon: BrainCircuit, left: 0, top: 51, rotate: 1 },
-  { label: ["Cloud & DevOps", "Solutions"], icon: CloudCog, left: 63, top: 17, rotate: -4 },
-  { label: ["UI/UX", "Design"], icon: Palette, left: 75, top: 34, rotate: -4 },
-  { label: ["Digital", "Solutions"], icon: Layers, left: 74, top: 52, rotate: -3 },
+  { label: ["Web", "Development"], icon: Globe, left: 6, top: 16, rotate: 3, phone: { left: 2, top: 8 } },
+  { label: ["Mobile App", "Development"], icon: Smartphone, left: 2, top: 33, rotate: -2, phone: { left: 0, top: 27 } },
+  { label: ["AI & ML", "Solutions"], icon: BrainCircuit, left: 0, top: 51, rotate: 1, phone: { left: 1, top: 46 } },
+  { label: ["Cloud & DevOps", "Solutions"], icon: CloudCog, left: 63, top: 17, rotate: -4, phone: { right: 0, top: 10 } },
+  { label: ["UI/UX", "Design"], icon: Palette, left: 75, top: 34, rotate: -4, phone: { right: 3, top: 29 } },
+  { label: ["Digital", "Solutions"], icon: Layers, left: 74, top: 52, rotate: -3, phone: { right: 0, top: 48 } },
 ];
+
+const PHONE_QUERY = "(max-width: 639px)";
 
 // box is 940 × 740, so 1% of height = 0.787% of width
 const H = 740 / 940;
 // root font-size is 1.6cqw, so 1% of width = 1 / 1.6 em
 const toEm = (percentOfWidth) => percentOfWidth / 1.6;
+// on phones the cards use 2.5cqw instead, so they stay readable
+const PHONE_CARD_FONT = "clamp(7.5px, 2.5cqw, 11px)";
+const toPhoneEm = (percentOfWidth) => percentOfWidth / 2.5;
+// rough size of a phone card, in % of the box width
+const PHONE_CARD = { width: 30, height: 11 };
 
 /* ---------- pedestal disc: side band + top face ---------- */
 function Disc({ cx, top, width, height, side, face, band, glow, delay, play }) {
@@ -205,25 +215,43 @@ function Plant({ play }) {
 }
 
 /* ---------- floating service card ---------- */
-function ServiceCard({ card, index, play }) {
+// offset (in em) from a card's spot back to the centre of the scene
+function flyFrom(card, phone) {
+  if (!phone) {
+    return { x: toEm(CENTER.x - card.left - 8), y: toEm((CENTER.y - card.top - 5) * H) };
+  }
+  const { left = 100 - card.phone.right - PHONE_CARD.width, top } = card.phone;
+  return {
+    x: toPhoneEm(CENTER.x - left - PHONE_CARD.width / 2),
+    y: toPhoneEm((CENTER.y - top) * H - PHONE_CARD.height / 2),
+  };
+}
+
+function ServiceCard({ card, index, play, phone }) {
   const Icon = card.icon;
+  const spot = phone ? card.phone : card;
   // start behind the centre of the scene, then fly out to its spot
-  const dx = toEm(CENTER.x - card.left - 8);
-  const dy = toEm((CENTER.y - card.top - 5) * H);
+  const from = flyFrom(card, phone);
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: `${dx}em`, y: `${dy}em`, scale: 0.4 }}
+      initial={{ opacity: 0, x: `${from.x}em`, y: `${from.y}em`, scale: 0.4 }}
       animate={play ? { opacity: 1, x: "0em", y: "0em", scale: 1 } : undefined}
       transition={{ delay: 1.2 + index * 0.1, type: "spring", stiffness: 90, damping: 15 }}
-      style={{ position: "absolute", left: `${card.left}%`, top: `${card.top}%`, zIndex: 6 }}
+      style={{
+        position: "absolute",
+        left: spot.right === undefined ? `${spot.left}%` : "auto",
+        right: spot.right === undefined ? "auto" : `${spot.right}%`,
+        top: `${spot.top}%`,
+        zIndex: 6,
+      }}
     >
       <div
         style={{
           display: "flex",
           alignItems: "center",
-          gap: ".9em",
-          padding: ".95em 1.4em .95em 1.1em",
+          gap: phone ? ".7em" : ".9em",
+          padding: phone ? ".7em 1em .7em .8em" : ".95em 1.4em .95em 1.1em",
           borderRadius: "1.1em",
           background: "#ffffff",
           boxShadow: "0 1.6em 3em -1.4em rgba(15,60,150,.42), 0 0 0 1px rgba(15,60,150,.04)",
@@ -232,7 +260,7 @@ function ServiceCard({ card, index, play }) {
           whiteSpace: "nowrap",
         }}
       >
-        <Icon size="2.5em" strokeWidth={1.7} color="#1662f0" style={{ flex: "none" }} />
+        <Icon size={phone ? "2.2em" : "2.5em"} strokeWidth={1.7} color="#1662f0" style={{ flex: "none" }} />
         <span style={{ fontFamily: "Outfit, Inter, sans-serif", fontSize: "1.25em", fontWeight: 500, lineHeight: 1.25, color: "#14213d" }}>
           {card.label[0]}
           <br />
@@ -265,6 +293,7 @@ function Sphere({ left, top, size, delay }) {
 
 function HeroIllustration() {
   const play = useIntroDone();
+  const phone = useMediaQuery(PHONE_QUERY);
 
   return (
     <div className="relative w-full [container-type:inline-size]">
@@ -422,10 +451,10 @@ function HeroIllustration() {
 
         <Plant play={play} />
 
-        {/* floating service cards (too small to read on phones) */}
-        <div className="absolute inset-0 z-[6] max-sm:hidden">
+        {/* floating service cards */}
+        <div className="absolute inset-0 z-[6]" style={phone ? { fontSize: PHONE_CARD_FONT } : undefined}>
           {CARDS.map((card, index) => (
-            <ServiceCard key={card.label.join(" ")} card={card} index={index} play={play} />
+            <ServiceCard key={card.label.join(" ")} card={card} index={index} play={play} phone={phone} />
           ))}
         </div>
 
@@ -437,8 +466,9 @@ function HeroIllustration() {
           transition={{ delay: 2, duration: 1.2, ease: "easeInOut" }}
           style={{
             position: "absolute",
-            left: "80%",
-            top: "70%",
+            // pulled in on phones so it doesn't run off the screen
+            left: phone ? "74%" : "80%",
+            top: phone ? "73%" : "70%",
             zIndex: 6,
             transform: "rotate(-10deg)",
             fontFamily: "Caveat, cursive",
